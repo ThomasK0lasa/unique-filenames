@@ -1,0 +1,7 @@
+{
+    "checkNames": {
+        "folders": "*",
+        "extensions": ".js",
+        "exclude": "Button"
+    }
+}
