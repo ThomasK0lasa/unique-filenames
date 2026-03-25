@@ -1,5 +1,5 @@
 /**
- * Tests for unique-filenames.
+ * Tests for unique-filenames-fnc.
  * Uses fixture folders to simulate duplicate and clean projects.
  */
 
@@ -29,7 +29,7 @@ function assert(description, fn) {
 }
 
 function run(config, ...extraArgs) {
-    const pkgPath = join(fixturesDir, '.unique-filenames.json');
+    const pkgPath = join(fixturesDir, '.unique-filenames-fnc.json');
     writeFileSync(pkgPath, JSON.stringify(config, null, 4));
     const args = [...extraArgs, '--config', pkgPath];
     const result = spawnSync('node', [bin, ...args], {encoding: 'utf8'});

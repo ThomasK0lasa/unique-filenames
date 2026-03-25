@@ -1,11 +1,11 @@
 {
-    "name": "unique-filenames",
+    "name": "unique-filenames-fnc",
     "version": "1.0.0",
     "description": "Assert globally unique filenames across your project. Configurable per folder, extension and exclusion rules.",
     "type": "module",
     "main": "index.js",
     "bin": {
-        "unique-filenames": "./index.js"
+        "unique-filenames-fnc": "./index.js"
     },
     "scripts": {
         "test": "node test/index.test.js"
@@ -28,13 +28,13 @@
         "ignore": "^7.0.5",
         "micromatch": "^4.0.8"
     },
-    "homepage": "https://github.com/ThomasK0lasa/unique-filenames#readme",
+    "homepage": "https://github.com/ThomasK0lasa/unique-filenames-fnc#readme",
     "repository": {
         "type": "git",
-        "url": "https://github.com/ThomasK0lasa/unique-filenames"
+        "url": "https://github.com/ThomasK0lasa/unique-filenames-fnc"
     },
     "bugs": {
-        "url": "https://github.com/ThomasK0lasa/unique-filenames/issues"
+        "url": "https://github.com/ThomasK0lasa/unique-filenames-fnc/issues"
     },
     "files": [
         "index.js",

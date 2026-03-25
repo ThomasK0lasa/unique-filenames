@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 /**
- * unique-filenames
+ * unique-filenames-fnc
  * Assert unique filenames across your project.
  *
- * Configuration via .unique-filenames.json or package.json under "unique-filenames".
+ * Configuration via .unique-filenames-fnc.json or package.json under "unique-filenames-fnc".
  * See --help for full usage and configuration options.
  */
 

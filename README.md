@@ -1,4 +1,4 @@
-# unique-filenames
+# unique-filenames-fnc
 
 A File Naming Convention (FNC) enforcement tool that asserts globally unique filenames across your project. Duplicate filenames — even in different folders — are caught before they cause confusion in stack traces, IDE search, and auto-imports. Configurable per folder with glob and gitignore-style pattern support. Exits with code 1 when duplicates are found, or run in `--warn` mode for gradual adoption on existing projects.
 
@@ -16,13 +16,13 @@ A globally unique File Naming Convention eliminates this class of problem entire
 ## Install
 
 ```bash
-npm install --save-dev unique-filenames
+npm install --save-dev unique-filenames-fnc
 ```
 
 ## Usage
 
 ```bash
-npx unique-filenames
+npx unique-filenames-fnc
 ```
 
 Add to your scripts and run as part of CI:
@@ -30,14 +30,14 @@ Add to your scripts and run as part of CI:
 ```json
 {
     "scripts": {
-        "unique-filenames": "unique-filenames"
+        "unique-filenames-fnc": "unique-filenames-fnc"
     }
 }
 ```
 
 ## Configuration
 
-Config is read from `.unique-filenames.json` in the project root, or from `"unique-filenames"` key in `package.json`. Supports a single config object or an array of objects — each is an independent scan with its own rules.
+Config is read from `.unique-filenames-fnc.json` in the project root, or from `"unique-filenames-fnc"` key in `package.json`. Supports a single config object or an array of objects — each is an independent scan with its own rules.
 
 All params accept a single string or an array of strings.
 
@@ -47,7 +47,7 @@ All params accept a single string or an array of strings.
 
 The simplest setup. Omitting `folders` scans from the project root. Use `exclude` to skip generated folders and barrel files.
 
-**.unique-filenames.json:**
+**.unique-filenames-fnc.json:**
 ```json
 {
     "extensions": [".js", ".ts", ".html", ".scss"],
@@ -61,7 +61,7 @@ The simplest setup. Omitting `folders` scans from the project root. Use `exclude
 
 Different folders often have different conventions. A `scripts/` folder only needs `.js` checked. An `electron/` folder only has `.ts`. Splitting into multiple configs gives you precision.
 
-**.unique-filenames.json:**
+**.unique-filenames-fnc.json:**
 ```json
 [
     {
@@ -88,7 +88,7 @@ Different folders often have different conventions. A `scripts/` folder only nee
 
 In a monorepo you want to check each package independently — duplicates within a package are fine, duplicates across packages are not.
 
-**.unique-filenames.json:**
+**.unique-filenames-fnc.json:**
 ```json
 [
     {
@@ -151,7 +151,7 @@ jobs:
           node-version: 20
       - run: npm ci
       - name: Assert unique filenames
-        run: npm run unique-filenames
+        run: npm run unique-filenames-fnc
 ```
 
 ### Bitbucket Pipelines
@@ -166,7 +166,7 @@ pipelines:
           - node
         script:
           - npm ci
-          - npm run unique-filenames
+          - npm run unique-filenames-fnc
 ```
 
 ---
@@ -174,17 +174,17 @@ pipelines:
 ## CLI options
 
 ```
---config <path>   Path to config file (default: .unique-filenames.json or package.json)
+--config <path>   Path to config file (default: .unique-filenames-fnc.json or package.json)
 --warn, -w        Report duplicates as warnings — exits with code 0 instead of 1
 --help, -h        Show help message
 ```
 
 ## Warn mode
 
-By default `unique-filenames` exits with code 1 when duplicates are found, failing the pipeline step. Use `--warn` to report duplicates without failing — useful when adopting the tool on an existing project that already has duplicates, or when you want visibility without blocking deploys.
+By default `unique-filenames-fnc` exits with code 1 when duplicates are found, failing the pipeline step. Use `--warn` to report duplicates without failing — useful when adopting the tool on an existing project that already has duplicates, or when you want visibility without blocking deploys.
 
 ```bash
-unique-filenames --warn
+unique-filenames-fnc --warn
 ```
 
 In warn mode duplicates are printed with `⚠` instead of `✗` and a summary line is added:
@@ -203,7 +203,7 @@ In warn mode duplicates are printed with `⚠` instead of `✗` and a summary li
 
 ```yaml
 - name: Check unique filenames (warn only)
-  run: npx unique-filenames --warn
+  run: npx unique-filenames-fnc --warn
 ```
 
 Or configure a dedicated script:
@@ -211,7 +211,7 @@ Or configure a dedicated script:
 ```json
 {
     "scripts": {
-        "unique-filenames:warn": "unique-filenames --warn"
+        "unique-filenames-fnc:warn": "unique-filenames-fnc --warn"
     }
 }
 ```
@@ -226,7 +226,7 @@ Or configure a dedicated script:
       - node
     script:
       - npm ci
-      - npx unique-filenames --warn
+      - npx unique-filenames-fnc --warn
 ```
 
 ## Example output
